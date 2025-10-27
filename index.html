@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro - Advanced To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">
+                <span class="logo-icon">✓</span>
+                TaskMaster Pro
+            </h1>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-value" id="streak">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="xp">0</span>
+                    <span class="stat-label">XP</span>
+                </div>
+                <div class="stat-item level-badge">
+                    <span class="level-text">Level <span id="level">1</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="pomodoroBtn" title="Pomodoro Timer (P)">
+                <span>⏱️</span>
+            </button>
+            <button class="icon-btn" id="statsBtn" title="Statistics (S)">
+                <span>📊</span>
+            </button>
+            <button class="icon-btn" id="themeToggle" title="Toggle Theme (T)">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="icon-btn" id="exportBtn" title="Export Data">
+                <span>💾</span>
+            </button>
+            <button class="icon-btn" id="importBtn" title="Import Data">
+                <span>📁</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Views</h3>
+                <button class="sidebar-btn active" data-filter="all">
+                    <span class="btn-icon">📋</span>
+                    All Tasks
+                    <span class="count" id="count-all">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="today">
+                    <span class="btn-icon">📅</span>
+                    Today
+                    <span class="count" id="count-today">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="upcoming">
+                    <span class="btn-icon">🗓️</span>
+                    Upcoming
+                    <span class="count" id="count-upcoming">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="overdue">
+                    <span class="btn-icon">⚠️</span>
+                    Overdue
+                    <span class="count" id="count-overdue">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="completed">
+                    <span class="btn-icon">✅</span>
+                    Completed
+                    <span class="count" id="count-completed">0</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Priority</h3>
+                <button class="sidebar-btn" data-filter="high">
+                    <span class="priority-dot high"></span>
+                    High Priority
+                    <span class="count" id="count-high">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="medium">
+                    <span class="priority-dot medium"></span>
+                    Medium Priority
+                    <span class="count" id="count-medium">0</span>
+                </button>
+                <button class="sidebar-btn" data-filter="low">
+                    <span class="priority-dot low"></span>
+                    Low Priority
+                    <span class="count" id="count-low">0</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Categories</h3>
+                <div id="categoryList">
+                    <button class="sidebar-btn" data-category="work">
+                        <span class="category-color" style="background: #3b82f6;"></span>
+                        Work
+                        <span class="count" id="count-work">0</span>
+                    </button>
+                    <button class="sidebar-btn" data-category="personal">
+                        <span class="category-color" style="background: #10b981;"></span>
+                        Personal
+                        <span class="count" id="count-personal">0</span>
+                    </button>
+                    <button class="sidebar-btn" data-category="health">
+                        <span class="category-color" style="background: #ef4444;"></span>
+                        Health
+                        <span class="count" id="count-health">0</span>
+                    </button>
+                    <button class="sidebar-btn" data-category="shopping">
+                        <span class="category-color" style="background: #f59e0b;"></span>
+                        Shopping
+                        <span class="count" id="count-shopping">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <button class="sidebar-btn sidebar-btn-accent" id="focusModeBtn">
+                    <span class="btn-icon">🎯</span>
+                    Focus Mode
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Input Section -->
+            <div class="task-input-section">
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        class="task-input"
+                        placeholder="Add a new task... (Press Enter or Ctrl+Enter)"
+                        autocomplete="off"
+                    >
+                    <button class="btn-add" id="addTaskBtn">
+                        <span class="btn-text">Add Task</span>
+                        <span class="btn-icon">+</span>
+                    </button>
+                </div>
+
+                <!-- Quick Options -->
+                <div class="quick-options">
+                    <div class="option-group">
+                        <label class="option-label">Priority:</label>
+                        <select id="prioritySelect" class="select-input">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Category:</label>
+                        <select id="categorySelect" class="select-input">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="health">Health</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Due Date:</label>
+                        <input type="date" id="dueDateInput" class="date-input">
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Time:</label>
+                        <input type="time" id="dueTimeInput" class="time-input">
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Estimate:</label>
+                        <input type="number" id="estimateInput" class="estimate-input" placeholder="mins" min="5" step="5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <div class="view-info">
+                        <span id="viewTitle">All Tasks</span>
+                        <span class="task-count-info" id="taskCountInfo">0 tasks</span>
+                    </div>
+                    <select id="sortSelect" class="select-input">
+                        <option value="created">Sort by: Created</option>
+                        <option value="priority">Sort by: Priority</option>
+                        <option value="dueDate">Sort by: Due Date</option>
+                        <option value="alphabetical">Sort by: A-Z</option>
+                    </select>
+                    <button class="icon-btn" id="clearCompletedBtn" title="Clear Completed">
+                        <span>🗑️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list-container">
+                <div id="taskList" class="task-list"></div>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3>No tasks yet</h3>
+                    <p>Create your first task to get started!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pomodoro Modal -->
+    <div id="pomodoroModal" class="modal">
+        <div class="modal-content pomodoro-modal">
+            <div class="modal-header">
+                <h2>🍅 Pomodoro Timer</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="pomodoro-display">
+                    <div class="timer-circle">
+                        <svg class="timer-svg" viewBox="0 0 200 200">
+                            <circle class="timer-bg" cx="100" cy="100" r="90"></circle>
+                            <circle class="timer-progress" cx="100" cy="100" r="90" id="timerProgress"></circle>
+                        </svg>
+                        <div class="timer-text">
+                            <div class="timer-time" id="timerDisplay">25:00</div>
+                            <div class="timer-session" id="timerSession">Work Session</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pomodoro-controls">
+                    <button class="btn-primary" id="pomodoroStart">Start</button>
+                    <button class="btn-secondary" id="pomodoroPause" style="display: none;">Pause</button>
+                    <button class="btn-secondary" id="pomodoroReset">Reset</button>
+                </div>
+                <div class="pomodoro-settings">
+                    <div class="setting-item">
+                        <label>Work Duration:</label>
+                        <input type="number" id="workDuration" value="25" min="1" max="60"> min
+                    </div>
+                    <div class="setting-item">
+                        <label>Break Duration:</label>
+                        <input type="number" id="breakDuration" value="5" min="1" max="30"> min
+                    </div>
+                    <div class="setting-item">
+                        <label>Sessions Today:</label>
+                        <span id="sessionsCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Modal -->
+    <div id="statsModal" class="modal">
+        <div class="modal-content stats-modal">
+            <div class="modal-header">
+                <h2>📊 Your Statistics</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">✅</div>
+                        <div class="stat-card-value" id="totalCompleted">0</div>
+                        <div class="stat-card-label">Completed Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">📝</div>
+                        <div class="stat-card-value" id="totalPending">0</div>
+                        <div class="stat-card-label">Pending Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">📈</div>
+                        <div class="stat-card-value" id="completionRate">0%</div>
+                        <div class="stat-card-label">Completion Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🔥</div>
+                        <div class="stat-card-value" id="currentStreak">0</div>
+                        <div class="stat-card-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stats-section">
+                    <h3>Productivity by Priority</h3>
+                    <div class="priority-stats">
+                        <div class="priority-stat-row">
+                            <span class="priority-label">
+                                <span class="priority-dot high"></span>
+                                High Priority
+                            </span>
+                            <div class="progress-bar">
+                                <div class="progress-fill high" id="highPriorityBar" style="width: 0%"></div>
+                            </div>
+                            <span class="priority-count" id="highPriorityCount">0/0</span>
+                        </div>
+                        <div class="priority-stat-row">
+                            <span class="priority-label">
+                                <span class="priority-dot medium"></span>
+                                Medium Priority
+                            </span>
+                            <div class="progress-bar">
+                                <div class="progress-fill medium" id="mediumPriorityBar" style="width: 0%"></div>
+                            </div>
+                            <span class="priority-count" id="mediumPriorityCount">0/0</span>
+                        </div>
+                        <div class="priority-stat-row">
+                            <span class="priority-label">
+                                <span class="priority-dot low"></span>
+                                Low Priority
+                            </span>
+                            <div class="progress-bar">
+                                <div class="progress-fill low" id="lowPriorityBar" style="width: 0%"></div>
+                            </div>
+                            <span class="priority-count" id="lowPriorityCount">0/0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <p class="no-activity">No recent activity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Edit Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content task-modal">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Task Name</label>
+                    <input type="text" id="editTaskName" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Description / Notes</label>
+                    <textarea id="editTaskNotes" class="form-textarea" rows="3" placeholder="Add additional details..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="editPriority" class="form-select">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="editCategory" class="form-select">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="health">Health</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="editDueDate" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Due Time</label>
+                        <input type="time" id="editDueTime" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Estimate (min)</label>
+                        <input type="number" id="editEstimate" class="form-input" min="5" step="5">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="editRecurring">
+                        Recurring Task
+                    </label>
+                </div>
+                <div class="form-group" id="recurringOptions" style="display: none;">
+                    <label>Repeat</label>
+                    <select id="editRecurringType" class="form-select">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="cancelEdit">Cancel</button>
+                    <button class="btn-primary" id="saveEdit">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div id="shortcutsHint" class="shortcuts-hint">
+        Press <kbd>?</kbd> for keyboard shortcuts
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <script src="app.js"></script>
+</body>
+</html>
